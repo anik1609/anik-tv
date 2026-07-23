@@ -6,20 +6,17 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.mytv.livetv.R
+import com.mytv.livetv.data.Channel
+import com.mytv.livetv.util.LogoLoader
 
 /**
- * Adapter for the Home Grid. Renders two view types:
- *  - category headers (full-width, non-focusable)
- *  - channel tiles (focusable, remote-selectable)
- *
- * @param items    Flat list of headers + tiles in display order.
- * @param onClick  Called with the tile's channel when OK/Enter is pressed.
+ * Adapter for the Home Grid. Renders category headers (full-width, non-focusable)
+ * and focusable channel tiles with logo + initials fallback + name.
  */
 class ChannelAdapter(
     private val items: List<GridItem>,
-    private val onClick: (com.mytv.livetv.data.Channel) -> Unit
+    private val onClick: (Channel) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -53,23 +50,22 @@ class ChannelAdapter(
 
     override fun getItemCount(): Int = items.size
 
-    /** Full-width category title row. */
     class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
         private val title: TextView = view.findViewById(R.id.headerTitle)
         fun bind(item: GridItem.Header) { title.text = item.title }
     }
 
-    /** Focusable channel tile with logo + name + focus highlight. */
     inner class ChannelVH(view: View) : RecyclerView.ViewHolder(view) {
         private val logo: ImageView = view.findViewById(R.id.channelLogo)
+        private val initials: TextView = view.findViewById(R.id.channelInitials)
         private val name: TextView = view.findViewById(R.id.channelName)
 
         init {
-            // Scale-up + slight elevation when focused via remote, so the user
-            // always knows exactly where they are on screen.
+            // Scale-up + elevation when focused so the user always sees where they are.
             itemView.setOnFocusChangeListener { v, hasFocus ->
-                val scale = if (hasFocus) 1.12f else 1.0f
-                v.animate().scaleX(scale).scaleY(scale).setDuration(120).start()
+                val scale = if (hasFocus) 1.14f else 1.0f
+                v.animate().scaleX(scale).scaleY(scale).setDuration(140).start()
+                v.elevation = if (hasFocus) 16f else 0f
                 v.isSelected = hasFocus
             }
             itemView.setOnClickListener {
@@ -83,12 +79,7 @@ class ChannelAdapter(
 
         fun bind(item: GridItem.ChannelTile) {
             name.text = item.channel.name
-            Glide.with(logo.context)
-                .load(item.channel.logoUrl.ifBlank { null })
-                .placeholder(R.drawable.placeholder_channel)
-                .error(R.drawable.placeholder_channel)
-                .centerInside()
-                .into(logo)
+            LogoLoader.load(logo, initials, item.channel.logoUrl, item.channel.name)
         }
     }
 }

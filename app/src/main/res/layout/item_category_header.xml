@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Full-width, non-focusable category title row. -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/headerTitle"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="18dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="20dp"
     android:paddingBottom="10dp"
     android:paddingStart="4dp"
-    android:paddingEnd="4dp"
-    android:textColor="@color/accent"
-    android:textSize="20sp"
-    android:textStyle="bold"
-    android:focusable="false"
-    android:focusableInTouchMode="false" />
+    android:focusable="false">
+
+    <View
+        android:layout_width="5dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="10dp"
+        android:background="@color/accent" />
+
+    <TextView
+        android:id="@+id/headerTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
