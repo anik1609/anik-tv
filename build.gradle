@@ -1,4 +1,4 @@
-﻿// Top-level (project) build file.
+// Top-level (project) build file.
 // Plugin versions are declared here and applied in the :app module.
 
 plugins {

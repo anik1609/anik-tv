@@ -1,4 +1,4 @@
-﻿package com.mytv.livetv.data
+package com.mytv.livetv.data
 
 /**
  * A single IPTV channel entry.

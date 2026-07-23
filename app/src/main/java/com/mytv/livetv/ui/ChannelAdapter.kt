@@ -1,4 +1,4 @@
-﻿package com.mytv.livetv.ui
+package com.mytv.livetv.ui
 
 import android.view.LayoutInflater
 import android.view.View

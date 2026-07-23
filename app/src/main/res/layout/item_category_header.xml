@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Full-width, non-focusable category title row. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/headerTitle"

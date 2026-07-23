@@ -1,4 +1,4 @@
-﻿# Live TV (Android TV IPTV App)
+# Live TV (Android TV IPTV App)
 
 A minimal, single-purpose native Android TV IPTV player (Kotlin + Media3 ExoPlayer).
 Home Grid of channel tiles grouped by category, full D-pad/remote navigation,

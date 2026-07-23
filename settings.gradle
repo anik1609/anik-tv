@@ -1,4 +1,4 @@
-﻿// Gradle settings for the Live TV Android TV project.
+// Gradle settings for the Live TV Android TV project.
 // Declares repositories used to resolve plugins and dependencies.
 
 pluginManagement {

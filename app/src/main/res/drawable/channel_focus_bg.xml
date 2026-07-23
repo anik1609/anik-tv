@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Tile background: highlighted (glow border + brighter fill) when focused
      or selected via the D-pad, subtle otherwise. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">

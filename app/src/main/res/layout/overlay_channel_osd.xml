@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Transient channel-change OSD (logo + name). Included by activity_player.
      Auto-shown on channel switch and hidden after ~2.5s by PlayerActivity. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

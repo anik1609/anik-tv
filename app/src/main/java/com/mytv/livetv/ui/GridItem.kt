@@ -1,4 +1,4 @@
-﻿package com.mytv.livetv.ui
+package com.mytv.livetv.ui
 
 import com.mytv.livetv.data.Channel
 

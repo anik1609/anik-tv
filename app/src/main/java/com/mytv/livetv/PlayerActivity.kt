@@ -1,4 +1,4 @@
-﻿package com.mytv.livetv
+package com.mytv.livetv
 
 import android.content.Context
 import android.os.Bundle

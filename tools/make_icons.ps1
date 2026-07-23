@@ -1,4 +1,4 @@
-﻿# Converts a single source logo image into lightweight Android launcher icons
+# Converts a single source logo image into lightweight Android launcher icons
 # + a TV banner, then wires them into the manifest.
 #
 # USAGE (from the LiveTVApp folder):

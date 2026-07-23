@@ -1,4 +1,4 @@
-﻿// App module build file for the Live TV Android TV application.
+// App module build file for the Live TV Android TV application.
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
